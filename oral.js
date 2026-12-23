@@ -1,0 +1,10 @@
+/* « J'ai un oral » : cinq moments à préparer, chacun avec la question qu'on redoute souvent. */
+const ORAUX = [
+  { nom: "Un entretien", sujet: "ton entretien", debut: "Bonjour, je m’appelle… et ce poste m’attire parce que", questions: ["Parlez-moi de vous.", "Pourquoi vous, plutôt que quelqu’un d’autre ?", "Quel est votre principal défaut ?", "Racontez-moi une difficulté que vous avez surmontée."] },
+  { nom: "Un exposé", sujet: "ton exposé", debut: "Est-ce que vous vous êtes déjà demandé", questions: ["Qu’est-ce que vous voulez qu’on retienne ?", "Pouvez-vous donner un exemple concret ?", "D’où vient cette information ?", "Pourquoi avoir choisi ce sujet ?"] },
+  { nom: "Un examen oral", sujet: "ton examen", debut: "Je vais vous présenter… en deux temps :", questions: ["Pouvez-vous préciser ce point ?", "Quel est le lien avec le reste du cours ?", "Quelles sont les limites de votre raisonnement ?", "Et vous, qu’en pensez-vous ?"] },
+  { nom: "Une réunion", sujet: "ta réunion", debut: "J’aimerais vous proposer une chose :", questions: ["Concrètement, qu’est-ce que ça change ?", "Combien de temps cela va-t-il prendre ?", "Et si ça ne marche pas ?", "Pourquoi maintenant ?"] },
+  { nom: "Un discours", sujet: "ton discours", debut: "Si je prends la parole aujourd’hui, c’est pour", questions: ["Quel souvenir vas-tu raconter ?", "Qu’est-ce que cette personne t’a apporté ?", "Que veux-tu que les gens ressentent ?", "Quelle est ta toute dernière phrase ?"] },
+  { nom: "Un appel", sujet: "ton appel", debut: "Bonjour, je vous appelle au sujet de", questions: ["C’est à quel sujet ?", "Pouvez-vous m’en dire un peu plus ?", "Quand êtes-vous disponible ?", "Je n’ai pas compris, vous pouvez répéter ?"] }
+];
+const JOUR_J = ["Arrive un peu en avance, et pose tes pieds bien à plat.", "Souffle longuement, trois fois.", "Relis seulement ta première et ta dernière phrase.", "Si tu perds le fil : silence, respiration, et tu reprends ton idée.", "Personne ne connaît ton texte. Ce que tu oublies, toi seul le sais."];
