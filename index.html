@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Voix de laine</title>
+  <meta name="description" content="Un coach doux pour celles et ceux qui n’osent pas parler. Cinq minutes par jour, chez toi, sans personne pour te juger.">
+  <meta name="theme-color" content="#EFE7D8">
+  <meta property="og:title" content="Voix de laine">
+  <meta property="og:description" content="Ta voix mérite d’être entendue.">
+  <meta property="og:image" content="https://najetzridette.github.io/voix-de-laine/images/apercu.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="images/icone.svg">
+  <link rel="apple-touch-icon" href="images/icone-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Voix de laine">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header>
+    <a class="logo" href="#accueil">Voix de laine</a>
+    <nav class="menu" aria-label="Pages du site">
+      <a href="#explorer">Explorer</a><a href="#seance">Ta séance</a><a href="#atoi">À toi</a><a href="#cartes">Cartes</a><a href="#histoires">Histoires</a><a href="#parcours">Petits pas</a><a href="#monfil">Mon fil</a><a href="#histoire">Qui te parle</a>
+    </nav>
+    <div class="sons">
+      <button id="sons-bouton" aria-expanded="false" aria-controls="sons-panneau">Ambiance</button>
+      <div class="sons-panneau" id="sons-panneau" hidden>
+        <h2>Une ambiance pour t’accompagner</h2>
+        <p>Choisis un son, ou mélange-les. Ils se taisent quand tu t’enregistres.</p>
+        <div id="sons-liste"></div>
+        <label>Volume <input type="range" id="sons-volume" min="0" max="100" value="70"></label>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <section class="piece" id="accueil" data-titre="Accueil">
+      <div class="scene">
+        <div class="fenetre" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bienvenue">
+          <h1>Ta voix mérite d’être entendue.</h1>
+          <p>Un coach doux pour celles et ceux qui n’osent pas parler. Cinq minutes par jour, chez toi, sans personne pour te juger.</p>
+        </div>
+        <canvas class="fil" data-dessin="accueil" aria-hidden="true"></canvas>
+        <div class="humeur">
+          <span id="q-humeur">Comment tu arrives, là&nbsp;?</span>
+          <div class="humeurs" role="group" aria-labelledby="q-humeur"></div>
+          <a class="btn" href="#explorer">Découvrir le site</a>
+          <p id="humeur-reponse" role="status"></p>
+        </div>
+      </div>
+
+      <div class="recit">
+        <svg class="fil-recit" aria-hidden="true"><defs><linearGradient id="degrade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#96505A"/><stop offset=".3" stop-color="#A9683F"/><stop offset=".6" stop-color="#848E63"/><stop offset=".85" stop-color="#6F8397"/><stop offset="1" stop-color="#33211A"/></linearGradient></defs><path class="fond"/><path class="trace" stroke="url(#degrade)"/></svg>
+        <div class="chapitre"><div class="dessin" data-motif="noeud"></div><div><h2>On ne t’a peut-être jamais donné la parole.</h2><p>On t’a coupé la parole, on a parlé à ta place, ou tu as fini par te taire. Ce n’est pas que tu n’as rien à dire. C’est que ta voix n’a pas encore eu d’endroit où s’entraîner.</p></div></div>
+        <div class="chapitre inverse"><div class="dessin" data-motif="micro"></div><div><h2>Ici, tu parles sans public.</h2><p>Tu lis à voix haute, tu t’enregistres, tu te réécoutes. Personne d’autre n’entend. Tu te trompes, tu recommences, et c’est exactement comme ça qu’on apprend.</p></div></div>
+        <div class="chapitre"><div class="dessin" data-motif="livre"></div><div><h2>Tu trouves tes mots.</h2><p>Un mot par jour, vingt histoires, cent vingt cartes. On lit pour avoir des mots à portée de voix, le jour où l’on en a besoin.</p></div></div>
+        <div class="chapitre inverse"><div class="dessin" data-motif="coeur"></div><div><h2>Et un jour, tu lèves la main.</h2><p>Pas parce que la peur a disparu. Parce que ta voix a pris plus de place qu’elle.</p></div></div>
+        <div class="depart"><div class="dessin" data-motif="pelote"></div><h2>On commence ensemble&nbsp;?</h2><p>Trente petits pas, du murmure à la prise de parole. Tu avances à ton rythme.</p><div class="actions"><a class="btn" href="#parcours">Faire mon premier petit pas</a><a class="lien" href="#explorer">Voir toutes les pages</a></div><p class="qui"><a class="lien" href="#histoire">Qui te parle, et pourquoi ce site existe</a></p></div>
+      </div>
+    </section>
+
+    <section class="piece" id="explorer" data-titre="Explorer">
+      <div class="tete"><div><p class="salut" id="salut"></p><h1>Voici tout ce que tu peux faire ici</h1></div><p class="devise">Fais-le, car personne ne le fera pour toi.</p></div>
+      <p class="suggestion" id="suggestion"></p>
+      <div class="pages">
+        <a class="vedette" href="#seance"><canvas data-dessin="cocon" data-rang="0" aria-hidden="true"></canvas><div><h2>Ta séance</h2><p>Tu ne sais pas par où commencer&nbsp;? Le site choisit pour toi&nbsp;: un mot, une question, un épisode. Cinq minutes, et c’est tout.</p><span class="ouvrir" id="page-seance">Commencer ma séance</span></div></a>
+      </div>
+      <h2 class="groupe">Parler</h2>
+      <div class="pages">
+        <a href="#atoi"><canvas data-dessin="cocon" data-rang="1" aria-hidden="true"></canvas><div><h3>À toi</h3><p>60 questions, et tes mots à toi. Rien à lire, rien à réciter.</p><span class="ouvrir">Répondre à une question</span></div></a>
+        <a href="#cartes"><canvas data-dessin="cocon" data-rang="2" aria-hidden="true"></canvas><div><h3>Cartes</h3><p>120 textes à lire à voix haute, pour un entretien, un appel, un non à dire.</p><span class="ouvrir">Tirer une carte</span></div></a>
+        <a href="#parcours"><canvas data-dessin="cocon" data-rang="3" aria-hidden="true"></canvas><div><h3>Petits pas</h3><p>Trente étapes, du murmure à la prise de parole. <span id="page-parcours"></span></p><span class="ouvrir">Ouvrir les petits pas</span></div></a>
+      </div>
+      <h2 class="groupe">Trouver tes mots</h2>
+      <div class="pages">
+        <a href="#histoires"><canvas data-dessin="cocon" data-rang="4" aria-hidden="true"></canvas><div><h3>Histoires</h3><p>20 histoires courtes, et une histoire à suivre, un épisode par jour.</p><span class="ouvrir">Choisir une histoire</span></div></a>
+        <a href="#mot"><canvas data-dessin="cocon" data-rang="5" aria-hidden="true"></canvas><div><h3>Mot du jour</h3><p>Un mot et une phrase à dire tout haut, pour te parler avec plus de douceur.</p><span class="ouvrir" id="page-mot"></span></div></a>
+        <a href="#conseils"><canvas data-dessin="cocon" data-rang="6" aria-hidden="true"></canvas><div><h3>Conseils</h3><p>Quatre leçons simples, et des réponses à ce qui te bloque.</p><span class="ouvrir">Lire les conseils</span></div></a>
+      </div>
+      <h2 class="groupe">Quand tu en as besoin</h2>
+      <div class="pages">
+        <a href="#oral"><canvas data-dessin="cocon" data-rang="7" aria-hidden="true"></canvas><div><h3>J’ai un oral bientôt</h3><p>Entretien, exposé, examen, appel&nbsp;: six étapes pour arriver plus solide.</p><span class="ouvrir">Préparer mon oral</span></div></a>
+        <a href="#respirer"><canvas data-dessin="cocon" data-rang="8" aria-hidden="true"></canvas><div><h3>Respirer</h3><p>Une minute avec le fil, quand le cœur bat trop vite.</p><span class="ouvrir">Respirer maintenant</span></div></a>
+        <a href="#monfil"><canvas data-dessin="cocon" data-rang="9" aria-hidden="true"></canvas><div><h3>Mon fil</h3><p>Ta première voix, la dernière, et ta peur qui bouge.</p><span class="ouvrir" id="page-fil"></span></div></a>
+      </div>
+      <p class="qui actions"><a class="lien" href="#rendezvous">Me donner rendez-vous ici</a><a class="lien" href="#histoire">Qui te parle, et pourquoi ce site existe</a></p>
+    </section>
+
+    <section class="piece" id="seance" data-titre="Ta séance">
+      <div class="tete"><h1 id="seance-titre"></h1><div class="motif" data-motif="pelote"></div></div>
+      <p class="chapeau" id="seance-mot"></p>
+      <div class="actions" id="seance-action"></div>
+      <ol class="seance" id="seance-etapes"></ol>
+      <p class="note" id="seance-jours"></p>
+    </section>
+
+    <section class="piece" id="atoi" data-titre="À toi">
+      <div class="tete"><h1>À toi de parler</h1><div class="motif" data-motif="micro"></div></div>
+      <div class="libre">
+        <div class="question" id="question"><div aria-live="polite"><p class="salut" id="question-quand"></p><p class="texte" id="question-texte"></p><p id="question-amorce"></p></div>
+          <div class="actions"><button class="btn" id="question-micro">Répondre au micro</button><button class="lien" id="question-autre">Autre question</button></div></div>
+        <fieldset id="notes"><legend>Trois mots pour ne pas te perdre</legend><p>Si tu veux. Des mots, pas des phrases&nbsp;: ils resteront sous tes yeux.</p><input type="text" maxlength="24" aria-label="Premier mot" autocomplete="off"><input type="text" maxlength="24" aria-label="Deuxième mot" autocomplete="off"><input type="text" maxlength="24" aria-label="Troisième mot" autocomplete="off"></fieldset>
+        <div class="choix"><h2 id="q-theme">De quoi as-tu envie de parler&nbsp;?</h2><div class="humeurs" role="group" aria-labelledby="q-theme" id="atoi-themes"></div></div>
+      </div>
+      <div class="pourquoi"></div>
+    </section>
+
+    <section class="piece" id="oral" data-titre="J’ai un oral">
+      <div class="tete"><h1 id="oral-titre"></h1><div class="motif" data-motif="escalier"></div></div>
+      <div class="etroit" id="oral-zone"></div>
+    </section>
+
+    <section class="piece" id="rendezvous" data-titre="Mon rendez-vous">
+      <div class="tete"><h1>Donne-toi rendez-vous</h1><div class="motif" data-motif="soleil"></div></div>
+      <p class="chapeau">Cinq minutes, à une heure qui te va. Après le café, avant de dormir&nbsp;: accroche-les à quelque chose que tu fais déjà.</p>
+      <div class="rdv">
+        <div><h2>Un rappel dans ton agenda</h2><label class="champ court">À quelle heure&nbsp;?<input type="time" id="rdv-heure"></label><div class="humeurs" id="rdv-rythme" role="group" aria-label="À quel rythme"></div>
+          <div class="actions"><button class="btn" id="rdv-agenda">Ajouter à mon agenda</button><a class="lien" id="rdv-google" target="_blank" rel="noopener">Avec Google Agenda</a></div>
+          <p class="etat" id="rdv-etat" role="status"></p><p class="note">C’est ton agenda qui te prévient, pas nous. Pour arrêter, efface l’événement.</p></div>
+        <div><h2>Le site sur ton écran d’accueil</h2><p>Il s’ouvre comme une appli, même sans connexion.</p><div id="rdv-appli"></div></div>
+      </div>
+    </section>
+
+    <section class="piece" id="parcours" data-titre="Petits pas">
+      <div class="tete"><h1>Petits pas</h1><div class="motif" data-motif="escalier"></div></div>
+      <div class="pourquoi"></div>
+      <div class="marche">
+        <div class="etape" id="etape" aria-live="polite"></div>
+        <div class="chemin"><svg aria-hidden="true"><path class="fond"/><path class="fait"/></svg><ol id="chemin"></ol></div>
+      </div>
+    </section>
+
+    <section class="piece plein" id="respirer" data-titre="Respirer" data-vivant>
+      <canvas data-dessin="souffle" aria-hidden="true"></canvas>
+      <div class="centre"><h1 id="phase">Inspire</h1><p>Suis le mouvement du fil</p></div>
+      <p class="bas"><span>Souffler plus longtemps qu’on n’inspire aide souvent le corps à se calmer. Reste le temps que tu veux.</span><a class="lien" href="#explorer">J’ai fini de respirer</a></p>
+    </section>
+
+    <section class="piece" id="mot" data-titre="Mot du jour">
+      <div class="deux">
+        <div>
+          <p class="salut" id="mot-date"></p>
+          <h1 id="mot-titre"></h1>
+          <p class="sens" id="mot-sens"></p>
+          <p class="dire" id="mot-phrase"></p>
+          <div class="actions" id="mot-actions"></div>
+          <p class="etat" id="mot-etat" role="status"></p>
+        </div>
+        <div><canvas id="mot-annee" data-dessin="annee" role="img"></canvas><p class="legende" id="mot-legende"></p></div>
+      </div>
+      <div class="pourquoi"></div>
+    </section>
+
+    <section class="piece" id="mots" data-titre="Les mots de l’année">
+      <div class="tete"><h1 id="mots-titre"></h1><div class="motif" data-motif="soleil"></div></div>
+      <div class="outils"><label>Chercher un mot <input type="search" id="mots-chercher" autocomplete="off"></label><a class="lien" href="#mot">Revenir au mot du jour</a></div>
+      <div id="mots-liste"></div>
+      <button class="lien" id="mots-avant" hidden></button>
+    </section>
+
+    <section class="piece" id="cartes" data-titre="Cartes">
+      <div class="tete"><h1>Cartes à lire tout haut</h1><div class="motif" data-motif="micro"></div></div>
+      <div class="atelier">
+        <div class="paquet">
+          <div class="carte dessous-2"></div><div class="carte dessous-1"></div>
+          <div class="carte" id="carte"><p class="texte" id="carte-texte" aria-live="polite"></p>
+            <div class="pied"><button class="lien" id="carte-autre">Carte suivante</button><span id="carte-rang"></span><button class="btn" id="carte-micro">M’enregistrer</button></div></div>
+        </div>
+        <div class="situations"><h2 id="q-moment">Pour quel moment&nbsp;?</h2><div role="group" aria-labelledby="q-moment" id="situations"></div></div>
+        <div class="cote"><h2 id="q-voix">Avec quelle voix&nbsp;?</h2><div class="niveaux" role="group" aria-labelledby="q-voix"></div><button class="lien" id="carte-hasard">Une carte au hasard</button></div>
+      </div>
+      <div class="pourquoi"></div>
+    </section>
+
+    <section class="piece plein" id="micro" data-titre="S’enregistrer" data-vivant>
+      <h1 class="cache">S’enregistrer</h1>
+      <div class="a-lire" id="micro-texte" tabindex="0"></div>
+      <canvas data-dessin="micro" aria-hidden="true"></canvas>
+      <div class="commandes">
+        <div class="jauge-peur" id="micro-peur"></div>
+        <p id="micro-aide" role="status"></p>
+        <button class="rond" id="micro-bouton"><i></i><span></span></button>
+        <button class="lien" id="micro-retour">Revenir</button>
+      </div>
+    </section>
+
+    <section class="piece" id="bilan" data-titre="Se réécouter" data-vivant>
+      <h1 id="bilan-titre"></h1>
+      <p id="bilan-source"></p>
+      <div id="bilan-peur"><div class="jauge-peur" id="bilan-jauge"></div><p class="etat" id="bilan-peur-mot" role="status"></p></div>
+      <canvas id="bilan-trace" data-dessin="trace" aria-hidden="true"></canvas>
+      <div class="actions"><button class="btn" id="bilan-ecouter"></button><button class="lien" id="bilan-redire">Redis-le avec tes mots</button><button class="lien" id="bilan-refaire">Recommencer</button><a class="lien" id="bilan-suite"></a></div>
+      <div class="mesures" id="bilan-mesures"></div>
+    </section>
+
+    <section class="piece" id="histoires" data-titre="Histoires">
+      <div class="tete"><h1>Histoires à lire tout haut</h1><div class="motif" data-motif="livre"></div></div>
+      <div class="feuilleton" id="feuilleton"></div>
+      <div class="pourquoi"></div>
+      <p class="compte" id="histoires-compte"></p>
+      <div class="liste" id="histoires-liste"></div>
+    </section>
+
+    <section class="piece" id="lecture" data-titre="Histoire">
+      <div class="livre"><article id="lecture-texte"></article>
+        <aside class="definition" id="definition" aria-live="polite" hidden><h2></h2><p></p><p></p><div class="actions"><button class="lien" id="definition-garder"></button><button class="lien" id="definition-fermer">Fermer</button></div></aside></div>
+    </section>
+
+    <section class="piece" id="conseils" data-titre="Conseils">
+      <div class="tete"><h1>Conseils</h1><div class="motif" data-motif="ampoule"></div></div>
+      <div class="pourquoi"></div>
+      <div class="themes" role="group" aria-label="Thèmes"></div>
+      <div class="cours" id="cours"></div>
+    </section>
+
+    <section class="piece" id="blocages" data-titre="Ce qui bloque">
+      <div class="aide"><div><h1>Qu’est-ce qui te bloque&nbsp;?</h1><div class="questions"></div></div><div><div class="reponse" id="reponse" aria-live="polite"></div>
+        <p class="note">Si la peur de parler t’empêche de vivre comme tu en as envie, tu peux aussi en parler à un médecin ou à un psychologue. Ce site t’accompagne, il ne les remplace pas.</p></div></div>
+    </section>
+
+    <section class="piece" id="monfil" data-titre="Mon fil" data-vivant>
+      <div class="deux">
+        <div><h1 id="fil-titre"></h1><p id="fil-resume"></p><div id="fil-contenu"></div></div>
+        <canvas id="fil-pelote" class="grande" data-dessin="evolution" role="img" aria-label="Une pelote qui grossit avec tes enregistrements"></canvas>
+      </div>
+      <div id="fil-peur"></div>
+      <div class="pourquoi"></div>
+    </section>
+    <section class="piece" id="histoire" data-titre="Qui te parle">
+      <div class="recit">
+        <svg class="fil-recit" aria-hidden="true"><defs><linearGradient id="degrade-2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#96505A"/><stop offset=".3" stop-color="#A9683F"/><stop offset=".6" stop-color="#848E63"/><stop offset=".85" stop-color="#6F8397"/><stop offset="1" stop-color="#33211A"/></linearGradient></defs><path class="fond"/><path class="trace" stroke="url(#degrade-2)"/></svg>
+        <div class="ouverture"><h1>On est tous partis de zéro.</h1><p>Je m’appelle Najet. Aujourd’hui, j’ai des facilités à l’oral. On pourrait croire que c’est un don. C’est surtout une longue histoire, et elle commence par un silence.</p></div>
+        <div class="chapitre"><div class="dessin" data-motif="noeud"></div><div><h2>J’ai commencé par me taire</h2><p>En primaire, j’ai changé d’école en plein milieu de l’année. Je suis arrivée sans un seul ami. J’ai vécu du micro-harcèlement, ces petites choses qui ont l’air de rien et qui finissent par t’éteindre. Alors je me suis refermée.</p></div></div>
+        <div class="chapitre inverse"><div class="dessin" data-motif="livre"></div><div><h2>Mais pas partout</h2><p>À la maison, je parlais beaucoup. Et je lisais, énormément. J’étais bonne élève, j’avais des choses à dire. C’est seulement à l’école que ma voix restait au fond du cartable.</p></div></div>
+        <div class="chapitre"><div class="dessin" data-motif="micro"></div><div><h2>Un jour, j’ai décidé</h2><p>Au collège, j’ai compris ce que je valais. J’ai décidé que plus personne ne me marcherait dessus.</p><p>J’ai lu, j’ai parlé, j’ai regardé des tas de vidéos, avec une seule envie : qu’on me comprenne. Et les amis sont arrivés.</p></div></div>
+        <div class="chapitre inverse"><div class="dessin" data-motif="escalier"></div><div><h2>Puis j’ai pratiqué</h2><p>J’ai fait du droit. J’ai assisté, j’ai pratiqué, j’ai côtoyé des avocats.</p><p>Et j’ai travaillé. Pendant mes études, j’ai été responsable d’une équipe de vingt-quatre personnes. Expliquer, écouter, dire les choses : le travail m’a appris à communiquer autant que les livres.</p><p>Rien n’est tombé du ciel. L’aisance se fabrique, à force d’y revenir.</p></div></div>
+        <div class="chapitre"><div class="dessin" data-motif="coeur"></div><div><h2>Et aujourd’hui ?</h2><p>Je suis toujours introvertie. Aller vers quelqu’un me coûte encore. Une fois que c’est fait, je suis bien.</p><p>Je doute aussi. J’ai un syndrome de l’imposteur plus grand que moi, et avec l’école, je ne lis même plus. Mais je ne veux pas m’endormir sans avoir appris quelque chose. Alors je continue.</p></div></div>
+        <div class="depart"><div class="dessin" data-motif="pelote"></div><h2>Personne n’est parfait. On y travaille tous les jours.</h2><p>Ce que tu réussis aujourd’hui, tu peux le rater demain. Et ce que tu rates aujourd’hui, tu peux le réussir demain. Tu as le droit de t’arrêter, de douter, de reprendre. Mais n’abandonne pas. Personne ne le fera à ta place, et tu en vaux la peine.</p><p class="signature">Najet</p><div class="actions"><a class="btn" href="#parcours">Faire un petit pas aujourd’hui</a></div></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="barre" aria-label="Pages principales">
+    <a href="#explorer">Explorer</a><a href="#seance">Séance</a><a href="#atoi">À toi</a><a href="#cartes">Cartes</a><a href="#monfil">Mon fil</a>
+  </nav>
+
+  <canvas id="passage" aria-hidden="true" hidden></canvas>
+  <audio id="lecteur" preload="auto"></audio>
+  <noscript><p class="sans-js">Ce site a besoin de JavaScript pour t’écouter et animer le fil.</p></noscript>
+  <script src="js/mots.js"></script>
+  <script src="js/cartes.js"></script>
+  <script src="js/histoires.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/feuilleton.js"></script>
+  <script src="js/oral.js"></script>
+  <script src="js/sons.js"></script>
+  <script src="js/voix.js"></script>
+  <script src="js/laine.js"></script>
+  <script src="js/pratique.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
