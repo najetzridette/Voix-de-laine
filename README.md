@@ -2,7 +2,7 @@
 
 Un coach doux pour celles et ceux qui n'osent pas parler. Cinq minutes par jour, chez soi, sans personne pour juger.
 
-![L'accueil de Voix de laine](images/apercu.jpg)
+![L'accueil de Voix de laine](apercu.jpg)
 
 ## L'idée
 
@@ -39,24 +39,24 @@ HTML, CSS et JavaScript, sans bibliothèque ni fichier audio. Web Audio, MediaRe
 
 ```
 index.html          les pages
-css/style.css       les styles
-js/mots.js          un mot par jour de l'année
-js/cartes.js        les cartes
-js/histoires.js     les histoires
-js/coach.js         les conseils, les petits pas et la voix du coach
-js/questions.js     les questions ouvertes
-js/feuilleton.js    l'histoire à suivre
-js/oral.js          la préparation d'un oral
-js/pratique.js      la séance, la peur, l'oral, le rappel
+style.css       les styles
+mots.js          un mot par jour de l'année
+cartes.js        les cartes
+histoires.js     les histoires
+coach.js         les conseils, les petits pas et la voix du coach
+questions.js     les questions ouvertes
+feuilleton.js    l'histoire à suivre
+oral.js          la préparation d'un oral
+pratique.js      la séance, la peur, l'oral, le rappel
 sw.js               le site sans connexion
-js/sons.js          les ambiances sonores, fabriquées par le navigateur
-js/voix.js          le micro, les mesures et le stockage
-js/laine.js         les animations du fil
-js/app.js           la navigation et les pages
+sons.js          les ambiances sonores, fabriquées par le navigateur
+voix.js          le micro, les mesures et le stockage
+laine.js         les animations du fil
+app.js           la navigation et les pages
 ```
 
 ## Lancer le site
 
 Ouvrir `index.html` dans un navigateur. En ligne, le micro demande une adresse en `https`, ce que GitHub Pages fournit.
 
-Police : Livvic, sous licence SIL Open Font License (voir `polices`).
+Police : Livvic, sous licence SIL Open Font License (voir `LICENCE-Livvic.txt`).

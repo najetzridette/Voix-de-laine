@@ -1,8 +1,8 @@
 /* Voix de laine : du papier crème, de l'encre chocolat, et quatre laines mates. */
 
-@font-face { font-family: Livvic; font-weight: 300; font-display: swap; src: url(../polices/livvic-latin-300-normal.woff2) format("woff2"); }
-@font-face { font-family: Livvic; font-weight: 400; font-display: swap; src: url(../polices/livvic-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: Livvic; font-weight: 600; font-display: swap; src: url(../polices/livvic-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Livvic; font-weight: 300; font-display: swap; src: url(livvic-latin-300-normal.woff2) format("woff2"); }
+@font-face { font-family: Livvic; font-weight: 400; font-display: swap; src: url(livvic-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Livvic; font-weight: 600; font-display: swap; src: url(livvic-latin-600-normal.woff2) format("woff2"); }
 
 :root {
   --papier: #EFE7D8; --encre: #33211A;           /* le fond et le texte */
