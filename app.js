@@ -12,7 +12,7 @@ const avecArcs = (t) => typo(t).replace(/ ?\| ?/g, ' <i class="arc" role="img" a
 
 /* --- Mémoire du site (dans le navigateur, rien n'est envoyé) --- */
 const memoire = (() => {
-  const depart = { dits: [], lues: [], gardes: [], pas: [], humeur: null, visite: null, jours: [], peurs: [], suite: { lus: 0, jour: null }, paroleJour: null, lectureJour: null, oral: null, oraux: [], heure: null };
+  const depart = { dits: [], lues: [], gardes: [], pas: [], humeur: null, visite: null, jours: [], peurs: [], suite: { lus: 0, jour: null }, paroleJour: null, lectureJour: null, oral: null, oraux: [], heure: null, roles: [] };
   let etat = depart;
   try { etat = { ...depart, ...JSON.parse(localStorage.getItem("voix-de-laine") || "{}") }; } catch { /* navigation privée */ }
   if (etat.mots) { etat.dits = [...new Set([...etat.dits, ...etat.mots])]; delete etat.mots; } // ancienne version du site
@@ -44,7 +44,7 @@ async function pieceExplorer() {
   const n = (await sons()).length; $("#page-fil").textContent = n ? `Écouter mes ${pluriel(n, "enregistrement", "enregistrements")}`.replace("mes 1 ", "mon ") : "Voir ma pelote";
 }
 $$(".pages a").forEach((a) => {
-  const c = a.querySelector("canvas"), survol = (v) => () => { c.survol = v; c.actif = true; };
+  const c = a.querySelector("canvas") || {}, survol = (v) => () => { c.survol = v; c.actif = true; };
   a.addEventListener("pointerenter", survol(true)); a.addEventListener("pointerleave", survol(false)); a.addEventListener("focus", survol(true)); a.addEventListener("blur", survol(false));
 });
 
@@ -178,7 +178,7 @@ async function finirPrise() {
   if (!r) return;
   if (!r.entendu) return etatMicro("pret", "Je n’ai rien entendu. Vérifie ton micro ou rapproche-toi, puis recommence.");
   const avant = (await sons()).filter((s) => s.type === type && s.debit).at(-1);
-  dernier = { ...r, type, titre, libre, suite: aLire.suite || null, avant: avant?.debit ?? null, arcs: (texte.match(/\|/g) || []).length, date: Date.now() };
+  dernier = { ...r, type, titre, libre, suite: aLire.suite || null, cible: aLire.cible || null, avant: avant?.debit ?? null, arcs: (texte.match(/\|/g) || []).length, date: Date.now() };
   try { dernier.id = await Voix.garder(dernier); } catch { dernier.nonGarde = true; }
   if (type === "mot") motDit(new Date(`${aLire.jour}T12:00`));
   if (type === "histoire") marquerLue(aLire.id);
@@ -194,13 +194,14 @@ $("#micro-bouton").onclick = async () => {
     await Voix.commencer();
     if (!location.hash.startsWith("#micro")) return Voix.annuler();
     Voix.auBout(finirPrise); etatMicro("encours");
-  } catch (e) {
-    etatMicro("pret", {
+  } catch (e) { etatMicro("pret", erreurMicro(e)); }
+};
+function erreurMicro(e) {
+  return {
       NotAllowedError: "Le micro est bloqué. Autorise-le dans les réglages du navigateur pour ce site, puis recommence.",
       NotFoundError: "Aucun micro trouvé. Branche un micro ou un casque, puis recommence."
-    }[e.name] || "Le micro ne répond pas ici. Ouvre le site dans un navigateur récent, à son adresse en https.");
-  }
-};
+    }[e.name] || "Le micro ne répond pas ici. Ouvre le site dans un navigateur récent, à son adresse en https.";
+}
 $("#micro-retour").onclick = () => { location.hash = aLire?.retour || "#explorer"; };
 
 /* --- Se réécouter --- */
@@ -231,6 +232,7 @@ function montrerPeur(r) { // la peur d'avant est connue : on demande celle d'apr
 }
 function lireMesures(r) {
   if (r.libre) return lireParole(r);
+  if (r.cible) return lireRole(r);
   const debit = r.debit === null
     ? ["Une phrase courte", "Elle est trop brève pour mesurer ton débit. Essaie une carte plus longue."]
     : [`${r.debit} mots par minute`, r.debit < 100 ? "Tu prends ton temps. Si tu veux plus d’énergie, enchaîne un peu plus vite." : r.debit <= 165 ? "On te suit facilement à cette vitesse." : "Ça va vite. Finis chaque phrase, ferme la bouche, puis repars."];
@@ -250,16 +252,16 @@ async function pieceBilan(id) {
   let r = dernier;
   if (id) { try { r = await Voix.trouver(+id); } catch { r = null; } }
   if (!r) return location.replace("#monfil");
-  const m = lireMesures(r), place = r.debit === null ? null : Math.min(97, Math.max(3, (r.debit - 60) / 160 * 100));
+  const m = lireMesures(r), place = r.debit === null || r.cible ? null : Math.min(97, Math.max(3, (r.debit - 60) / 160 * 100));
   $("#bilan-titre").textContent = typo(m.titre);
   $("#bilan-source").textContent = `${typo(r.titre)}${/[.?!]$/.test(r.titre) ? "" : ","} ${/[.?!]$/.test(r.titre) ? maj(enLettres(r.date)) : enLettres(r.date)}${r.nonGarde ? ". Ton navigateur n’a pas pu garder cet enregistrement." : ""}`;
   const c = $("#bilan-trace"); c.enregistrement = r; c.lecture = 1;
   $("#bilan-ecouter").innerHTML = '<i class="play"></i>Me réécouter'; $("#bilan-ecouter").onclick = () => ecouter(r, $("#bilan-ecouter"), c, "Me réécouter");
-  const suite = $("#bilan-suite"), [ou, quoi] = { mot: ["#mots", "Voir les autres mots"], histoire: ["#histoires", "Choisir une autre histoire"], carte: ["#cartes", "Choisir une autre carte"], parole: ["#atoi", "Choisir une autre question"], oral: ["#oral", "Continuer ma préparation"] }[r.type] || ["#explorer", "Explorer"]; suite.href = id ? "#monfil" : enSeance ? "#seance" : ou; suite.textContent = id ? "Revenir à mon fil" : enSeance ? "Continuer ma séance" : quoi;
+  const suite = $("#bilan-suite"), [ou, quoi] = { mot: ["#mots", "Voir les autres mots"], histoire: ["#histoires", "Choisir une autre histoire"], carte: ["#cartes", "Choisir une autre carte"], parole: ["#atoi", "Choisir une autre question"], oral: ["#oral", "Continuer ma préparation"], role: ["#roles", "Choisir une autre histoire"] }[r.type] || ["#explorer", "Explorer"]; suite.href = id ? "#monfil" : enSeance ? "#seance" : ou; suite.textContent = id ? "Revenir à mon fil" : enSeance ? "Continuer ma séance" : quoi;
   const redire = $("#bilan-redire"); redire.hidden = !!id || r.libre || !["carte", "histoire"].includes(r.type) || !aLire;
   redire.onclick = () => { const h = r.type === "histoire"; ouvrirMicro({ type: "parole", libre: true, titre: `${r.titre}, avec mes mots`, texte: h ? "Raconte cette histoire à ta façon, sans la relire." : "Dis la même chose que la carte, sans la relire, avec tes mots à toi.", amorce: h ? "C’est l’histoire de" : "Ce que je veux dire, c’est", retour: h ? "#histoires" : "#cartes" }); };
   montrerPeur(r);
-  $("#bilan-refaire").hidden = !!id || !aLire; $("#bilan-refaire").onclick = () => { location.hash = "#micro"; };
+  $("#bilan-refaire").hidden = !!id || !aLire; $("#bilan-refaire").onclick = () => { location.hash = r.cible ? aLire.retour : "#micro"; };
   $("#bilan-mesures").innerHTML = `
     <div><h2>${m.debit[0]}</h2>${place === null ? "" : `<div class="jauge" aria-hidden="true"><u></u><i style="left:${place}%"></i></div><div class="echelle" aria-hidden="true"><span>lent</span><span>à l’aise</span><span>rapide</span></div>`}<p>${m.debit[1]}${r.debit && r.avant && Math.abs(r.debit - r.avant) >= 8 ? ` La dernière fois, tu étais à ${r.avant}.` : ""}</p>${r.debit === null || r.libre ? "" : "<small>Calculé en supposant que tu as lu tout le texte.</small>"}</div>
     <div><h2>${m.pauses[0]}</h2><p>${m.pauses[1]}</p></div>
@@ -362,8 +364,8 @@ addEventListener("sons", (e) => {
 addEventListener("eclair", () => { const f = $(".fenetre"); f.classList.remove("eclair"); void f.offsetWidth; f.classList.add("eclair"); });
 
 /* --- Navigation --- */
-const PIECES = { seance: pieceSeance, atoi: pieceAToi, oral: pieceOral, rendezvous: pieceRendezVous, explorer: pieceExplorer, parcours: pieceParcours, mot: pieceMot, mots: pieceMots, cartes: pieceCartes, micro: pieceMicro, bilan: pieceBilan, histoires: pieceHistoires, lecture: pieceLecture, conseils: pieceConseils, blocages: pieceBlocages, monfil: pieceMonFil };
-const PARENT = { lecture: "histoires", blocages: "explorer", conseils: "explorer", mot: "explorer", mots: "explorer", respirer: "explorer", oral: "explorer", rendezvous: "explorer", bilan: "monfil", micro: "atoi" };
+const PIECES = { roles: pieceRoles, prompteur: piecePrompteur, seance: pieceSeance, atoi: pieceAToi, oral: pieceOral, rendezvous: pieceRendezVous, explorer: pieceExplorer, parcours: pieceParcours, mot: pieceMot, mots: pieceMots, cartes: pieceCartes, micro: pieceMicro, bilan: pieceBilan, histoires: pieceHistoires, lecture: pieceLecture, conseils: pieceConseils, blocages: pieceBlocages, monfil: pieceMonFil };
+const PARENT = { prompteur: "roles", lecture: "histoires", blocages: "explorer", conseils: "explorer", mot: "explorer", mots: "explorer", respirer: "explorer", oral: "explorer", rendezvous: "explorer", bilan: "monfil", micro: "atoi" };
 const lireAdresse = () => { const [nom, ...params] = location.hash.slice(1).split("/"); const p = document.getElementById(nom); return [p?.classList.contains("piece") ? p : $("#accueil"), params]; };
 let premiere = true;
 
@@ -374,7 +376,7 @@ function afficher() {
   document.body.style.setProperty("--accent", getComputedStyle(piece).getPropertyValue("--accent"));
   $$(".menu a, .barre a").forEach((a) => { const ici = a.hash === `#${PARENT[piece.id] || piece.id}`; a.classList.toggle("ici", ici); ici ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   document.title = piece.id === "accueil" ? "Voix de laine" : `${piece.dataset.titre} | Voix de laine`;
-  if (!["micro", "bilan"].includes(piece.id)) Sons.reprendre();
+  if (!["micro", "bilan", "prompteur"].includes(piece.id)) Sons.reprendre();
   PIECES[piece.id]?.(...params);
   if (change) {
     scrollTo({ top: 0, behavior: "instant" }); Laine.arriver();

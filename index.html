@@ -22,7 +22,7 @@
   <header>
     <a class="logo" href="#accueil">Voix de laine</a>
     <nav class="menu" aria-label="Pages du site">
-      <a href="#explorer">Explorer</a><a href="#seance">Ta séance</a><a href="#atoi">À toi</a><a href="#cartes">Cartes</a><a href="#histoires">Histoires</a><a href="#parcours">Petits pas</a><a href="#monfil">Mon fil</a><a href="#histoire">Qui te parle</a>
+      <a href="#explorer">Explorer</a><a href="#seance">Ta séance</a><a href="#atoi">À toi</a><a href="#roles">Dans la peau de</a><a href="#cartes">Cartes</a><a href="#histoires">Histoires</a><a href="#parcours">Petits pas</a><a href="#monfil">Mon fil</a><a href="#histoire">Qui te parle</a>
     </nav>
     <div class="sons">
       <button id="sons-bouton" aria-expanded="false" aria-controls="sons-panneau">Ambiance</button>
@@ -46,7 +46,7 @@
         </div>
         <canvas class="fil" data-dessin="accueil" aria-hidden="true"></canvas>
         <div class="humeur">
-          <span id="q-humeur">Comment tu arrives, là&nbsp;?</span>
+          <span id="q-humeur">Comment tu te sens, là&nbsp;?</span>
           <div class="humeurs" role="group" aria-labelledby="q-humeur"></div>
           <a class="btn" href="#explorer">Découvrir le site</a>
           <p id="humeur-reponse" role="status"></p>
@@ -75,6 +75,8 @@
         <a href="#cartes"><canvas data-dessin="cocon" data-rang="2" aria-hidden="true"></canvas><div><h3>Cartes</h3><p>120 textes à lire à voix haute, pour un entretien, un appel, un non à dire.</p><span class="ouvrir">Tirer une carte</span></div></a>
         <a href="#parcours"><canvas data-dessin="cocon" data-rang="3" aria-hidden="true"></canvas><div><h3>Petits pas</h3><p>Trente étapes, du murmure à la prise de parole. <span id="page-parcours"></span></p><span class="ouvrir">Ouvrir les petits pas</span></div></a>
       </div>
+      <h2 class="groupe">Dans la peau de</h2>
+      <div class="pages" id="explorer-roles"></div>
       <h2 class="groupe">Trouver tes mots</h2>
       <div class="pages">
         <a href="#histoires"><canvas data-dessin="cocon" data-rang="4" aria-hidden="true"></canvas><div><h3>Histoires</h3><p>20 histoires courtes, et une histoire à suivre, un épisode par jour.</p><span class="ouvrir">Choisir une histoire</span></div></a>
@@ -107,6 +109,29 @@
         <div class="choix"><h2 id="q-theme">De quoi as-tu envie de parler&nbsp;?</h2><div class="humeurs" role="group" aria-labelledby="q-theme" id="atoi-themes"></div></div>
       </div>
       <div class="pourquoi"></div>
+    </section>
+
+    <section class="piece" id="roles" data-titre="Dans la peau de">
+      <div class="tete"><h1>Dans la peau de qui, aujourd’hui&nbsp;?</h1><div class="motif" data-motif="micro"></div></div>
+      <nav class="metiers" id="roles-metiers" aria-label="Les métiers"></nav>
+      <div class="affiche"><h2 id="roles-role"></h2><p class="sens" id="roles-invite"></p><p class="compte" id="roles-tempo"></p></div>
+      <div class="liste" id="roles-liste"></div>
+      <div class="pourquoi"></div>
+      <p class="note">Les faits, les dates et les noms sont réels. Les mots ont été écrits pour le site&nbsp;: ce ne sont ni les vraies plaidoiries, ni les vrais journaux, ni les commentaires d’origine.</p>
+    </section>
+
+    <section class="piece plein" id="prompteur" data-titre="Prompteur">
+      <div class="ecran" id="ecran" data-etat="pret">
+        <div class="generique"><div><h1 id="prompteur-titre"></h1><p id="prompteur-sujet"></p></div><div id="prompteur-dessin"></div></div>
+        <div class="defile" id="prompteur-defile" tabindex="0" role="region" aria-label="Le texte à dire"><div id="prompteur-texte"></div></div>
+        <div class="decompte" id="decompte" aria-hidden="true"></div>
+      </div>
+      <div class="regie">
+        <p id="prompteur-etat" role="status"></p>
+        <div class="actions" id="prompteur-actions"></div>
+        <div class="humeurs" id="prompteur-vitesse" role="group" aria-label="Vitesse du texte"></div>
+        <p id="prompteur-jeu"></p><p id="prompteur-fait"></p>
+      </div>
     </section>
 
     <section class="piece" id="oral" data-titre="J’ai un oral">
@@ -233,7 +258,7 @@
     <section class="piece" id="histoire" data-titre="Qui te parle">
       <div class="recit">
         <svg class="fil-recit" aria-hidden="true"><defs><linearGradient id="degrade-2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#96505A"/><stop offset=".3" stop-color="#A9683F"/><stop offset=".6" stop-color="#848E63"/><stop offset=".85" stop-color="#6F8397"/><stop offset="1" stop-color="#33211A"/></linearGradient></defs><path class="fond"/><path class="trace" stroke="url(#degrade-2)"/></svg>
-        <div class="ouverture"><h1>On est tous partis de zéro.</h1><p>Je m’appelle Najet. Aujourd’hui, j’ai des facilités à l’oral. On pourrait croire que c’est un don. C’est surtout une longue histoire, et elle commence par un silence.</p></div>
+        <div class="ouverture"><h1>On est tous partis de zéro.</h1><p>Je m’appelle Najet. Aujourd’hui, je suis plutôt à l’aise à l’oral, mais ça n’a pas toujours été le cas. Mon histoire commence par un silence.</p></div>
         <div class="chapitre"><div class="dessin" data-motif="noeud"></div><div><h2>J’ai commencé par me taire</h2><p>En primaire, j’ai changé d’école en plein milieu de l’année. Je suis arrivée sans un seul ami. J’ai vécu du micro-harcèlement, ces petites choses qui ont l’air de rien et qui finissent par t’éteindre. Alors je me suis refermée.</p></div></div>
         <div class="chapitre inverse"><div class="dessin" data-motif="livre"></div><div><h2>Mais pas partout</h2><p>À la maison, je parlais beaucoup. Et je lisais, énormément. J’étais bonne élève, j’avais des choses à dire. C’est seulement à l’école que ma voix restait au fond du cartable.</p></div></div>
         <div class="chapitre"><div class="dessin" data-motif="micro"></div><div><h2>Un jour, j’ai décidé</h2><p>Au collège, j’ai compris ce que je valais. J’ai décidé que plus personne ne me marcherait dessus.</p><p>J’ai lu, j’ai parlé, j’ai regardé des tas de vidéos, avec une seule envie : qu’on me comprenne. Et les amis sont arrivés.</p></div></div>
@@ -245,7 +270,7 @@
   </main>
 
   <nav class="barre" aria-label="Pages principales">
-    <a href="#explorer">Explorer</a><a href="#seance">Séance</a><a href="#atoi">À toi</a><a href="#cartes">Cartes</a><a href="#monfil">Mon fil</a>
+    <a href="#explorer">Explorer</a><a href="#seance">Séance</a><a href="#atoi">À toi</a><a href="#roles">Rôles</a><a href="#cartes">Cartes</a><a href="#monfil">Mon fil</a>
   </nav>
 
   <canvas id="passage" aria-hidden="true" hidden></canvas>
@@ -262,6 +287,8 @@
   <script src="voix.js"></script>
   <script src="laine.js"></script>
   <script src="pratique.js"></script>
+  <script src="recits.js"></script>
+  <script src="roles.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

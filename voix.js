@@ -5,7 +5,7 @@
 
 const Voix = (() => {
   const PAS = 0.04;           // une mesure de volume toutes les 40 ms
-  const DUREE_MAX = 180;      // trois minutes
+  const DUREE_MAX = 360;      // six minutes : les plus longs textes du prompteur, sans se presser
   const PAUSE_MIN = 0.35;     // en dessous, c'est l'articulation, pas une pause
 
   let prise = null;           // l'enregistrement en cours

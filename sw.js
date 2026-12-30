@@ -1,7 +1,7 @@
 /* Le site marche aussi sans connexion : on prend la version en ligne si elle répond, sinon celle gardée sur l'appareil. */
-const CACHE = "voix-de-laine-13b";
+const CACHE = "voix-de-laine-15";
 const FICHIERS = ["./", "index.html", "style.css", "manifest.webmanifest", "icone.svg", "icone-192.png",
-  ...["mots", "cartes", "histoires", "coach", "questions", "feuilleton", "oral", "sons", "voix", "laine", "pratique", "app"].map((f) => `${f}.js`),
+  ...["mots", "cartes", "histoires", "coach", "questions", "feuilleton", "oral", "sons", "voix", "laine", "pratique", "recits", "roles", "app"].map((f) => `${f}.js`),
   ...[300, 400, 600].map((g) => `livvic-latin-${g}-normal.woff2`)];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("voix-de-laine") && x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())));

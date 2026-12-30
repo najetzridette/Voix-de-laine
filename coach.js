@@ -118,6 +118,7 @@ const ENCOURAGEMENTS = [
 
 // Pourquoi cette page existe : [ce que tu fais ici, pourquoi ça aide]
 const POURQUOI = {
+  roles: ["Choisis un métier, puis une histoire. Le texte défile tout seul, au tempo de ce métier, et les mots s’allument quand c’est à toi. Tu peux ralentir, accélérer, ou jouer sans micro.", "Quand on joue quelqu’un d’autre, on ose plus. Et à force de prêter ta voix à un avocat ou à un conteur, tu découvres qu’elle savait déjà faire tout ça."],
   parcours: ["Trente étapes minuscules, dans l’ordre. Tu en fais une, tu la coches, et tu reviens quand tu veux.", "La peur de parler diminue quand on s’en approche par petites marches, pas quand on saute dans le vide. Au début, tu es sans public. À la fin, tu donnes la parole aux autres."],
   mot: ["Chaque jour, le site te donne un nouveau mot. Lis ce qu’il veut dire, puis dis la phrase à voix haute.", "On finit par croire les phrases qu’on se répète. Autant en choisir qui te font du bien. Et un seul mot, c’est assez petit pour tenir toute l’année."],
   atoi: ["Une question, et tes mots à toi. Il n’y a rien à lire, rien à réciter. Si tu bloques, sers-toi du début de phrase.", "Lire tout haut réveille la voix. Mais dans la vie, personne ne te donne le texte. Ici, tu t’habitues à chercher tes mots, et à les trouver."],
