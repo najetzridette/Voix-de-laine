@@ -10,7 +10,10 @@
   <meta property="og:description" content="Ta voix mérite d’être entendue.">
   <meta property="og:image" content="https://najetzridette.github.io/voix-de-laine/apercu.jpg">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="icone.svg">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+  <link rel="mask-icon" href="favicon-epingle.svg" color="#33211A">
   <link rel="apple-touch-icon" href="icone-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Voix de laine">
@@ -77,6 +80,7 @@
       </div>
       <h2 class="groupe">Dans la peau de</h2>
       <div class="pages" id="explorer-roles"></div>
+      <p class="surprise"><a class="lien" href="#roles/hasard">Surprends-moi, choisis pour moi</a></p>
       <h2 class="groupe">Trouver tes mots</h2>
       <div class="pages">
         <a href="#histoires"><canvas data-dessin="cocon" data-rang="4" aria-hidden="true"></canvas><div><h3>Histoires</h3><p>20 histoires courtes, et une histoire à suivre, un épisode par jour.</p><span class="ouvrir">Choisir une histoire</span></div></a>
@@ -123,7 +127,7 @@
     <section class="piece plein" id="prompteur" data-titre="Prompteur">
       <div class="ecran" id="ecran" data-etat="pret">
         <div class="generique"><div><h1 id="prompteur-titre"></h1><p id="prompteur-sujet"></p></div><div id="prompteur-dessin"></div></div>
-        <div class="defile" id="prompteur-defile" tabindex="0" role="region" aria-label="Le texte à dire"><div id="prompteur-texte"></div></div>
+        <div class="defile" id="prompteur-defile" tabindex="0" role="region" aria-label="Le texte à dire"><div id="prompteur-texte"></div><div class="ligne" id="prompteur-ligne" aria-hidden="true"></div></div>
         <div class="decompte" id="decompte" aria-hidden="true"></div>
       </div>
       <div class="regie">

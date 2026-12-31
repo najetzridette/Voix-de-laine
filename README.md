@@ -15,7 +15,7 @@ Certaines personnes n'ont jamais eu la parole. Voix de laine leur donne un endro
 - **J'ai un oral bientôt** : six étapes avant un entretien, un exposé ou un appel, puis le récit d'après.
 - **La peur avant et après** : une note de 0 à 10, et une courbe dans « Mon fil ».
 - **Rendez-vous** : un rappel dans l'agenda, et le site sur l'écran d'accueil (utilisable sans connexion).
-- **Dans la peau de** : cinq métiers (journal, tribunal, musée, stade, veillée), dix histoires vraies pour chacun, et un prompteur qui défile au tempo du métier.
+- **Dans la peau de** : six métiers (journal, conférence tech, tribunal, musée, stade, veillée), dix histoires vraies pour chacun, et un prompteur dont la ligne descend au tempo du métier.
 - **Petits pas** : 30 étapes, du murmure à la prise de parole.
 - **Mot du jour** : 366 mots, un par date, avec une phrase à dire. Le site avance seul chaque jour.
 - **Cartes** : 120 textes à lire à voix haute, pour 8 moments de la vie et 3 niveaux de voix.
@@ -49,7 +49,7 @@ questions.js     les questions ouvertes
 feuilleton.js    l'histoire à suivre
 oral.js          la préparation d'un oral
 pratique.js      la séance, la peur, l'oral, le rappel
-recits.js        les cinquante histoires vraies
+recits.js        les soixante histoires vraies
 roles.js         les métiers et le prompteur
 sw.js               le site sans connexion
 sons.js          les ambiances sonores, fabriquées par le navigateur

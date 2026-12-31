@@ -13,8 +13,7 @@ const dessinRole = (m) => `<svg viewBox="0 0 200 130" aria-hidden="true"><path c
 const auHasard = () => { const reste = ROLES.filter((r) => !memoire.etat.roles.includes(r.cle)), liste = reste.length ? reste : ROLES; return liste[Math.floor(Math.random() * liste.length)]; };
 
 /* --- Les métiers, directement dans « Explorer » --- */
-document.querySelector("#explorer-roles").innerHTML = METIERS.map((m) => `<a href="#roles/${m.id}">${dessinRole(m)}<div><h3>${m.nom}</h3><p>${m.role}. ${m.recits.length} histoires vraies.</p><span class="ouvrir">Choisir une histoire</span></div></a>`).join("")
-  + `<a href="#roles/hasard"><canvas data-dessin="cocon" data-rang="10" aria-hidden="true"></canvas><div><h3>Surprends-moi</h3><p>Le site choisit le métier et l’histoire. Toi, tu joues.</p><span class="ouvrir">Tirer un rôle</span></div></a>`;
+document.querySelector("#explorer-roles").innerHTML = METIERS.map((m) => `<a href="#roles/${m.id}">${dessinRole(m)}<div><h3>${m.nom}</h3><p>${m.role}. ${m.recits.length} histoires vraies.</p><span class="ouvrir">Choisir une histoire</span></div></a>`).join("");
 
 /* --- Un métier et ses dix histoires --- */
 let metierOuvert = METIERS[0];
@@ -29,7 +28,7 @@ function pieceRoles(id) {
 
 /* --- Le prompteur --- */
 const VITESSES = [["Plus lent", 0.85], ["Le bon tempo", 1], ["Plus vite", 1.15]];
-const prompteur = { role: null, etat: "pret", mots: [], temps: 0, vitesse: 1, y: 0, rang: -1, micro: false, tour: 0 };
+const prompteur = { role: null, etat: "pret", mots: [], temps: 0, vitesse: 1, y: 0, ligne: 0, rangees: [], rang: -1, micro: false, tour: 0 };
 
 /* Chaque mot reçoit un instant : les silences sont fixes, le reste du temps se partage selon la longueur des mots. */
 function minuter(role) {
@@ -58,10 +57,10 @@ function piecePrompteur(metier, id) {
 function remettre(message = "") {
   const p = prompteur; p.tour++; p.etat = "pret"; p.temps = 0; p.rang = -1; p.y = 0; p.micro = false;
   $("#ecran").dataset.etat = "pret"; $("#prompteur-defile").scrollTop = 0; $("#prompteur-texte").style.transform = ""; $("#decompte").textContent = "";
-  p.spans.forEach((s) => { s.className = ""; }); avancerDessin(0); veille(false);
+  avancerDessin(0); veille(false);
   $("#prompteur-actions").innerHTML = '<button class="btn" id="role-micro">Jouer et m’enregistrer</button><button class="lien" id="role-libre">Jouer sans micro</button><a class="lien" href="#roles">Une autre histoire</a>';
   $("#role-micro").onclick = () => lancer(true); $("#role-libre").onclick = () => lancer(false);
-  $("#prompteur-etat").textContent = message || "Lis d’abord le texte avec les yeux. Quand tu es prêt, le texte avance tout seul.";
+  $("#prompteur-etat").textContent = message || "Lis d’abord le texte avec les yeux. Ensuite, une ligne descendra pour te donner le tempo.";
 }
 const avancerDessin = (x) => { $("#prompteur-dessin .trace").style.strokeDashoffset = 1 - x; };
 async function veille(active) { // l'écran du téléphone reste allumé pendant la lecture
@@ -88,23 +87,33 @@ async function lancer(micro) {
     const dt = Math.min(0.25, Math.max(0, (t - avant) / 1000)); avant = t;
     if (p.etat === "decompte") {
       attente -= dt; $("#decompte").textContent = attente > 0 ? Math.ceil(attente) : "";
-      if (attente <= 0) { p.etat = "joue"; $("#ecran").dataset.etat = "joue"; $("#prompteur-etat").textContent = "Suis les mots qui s’allument. Si tu te trompes, continue."; }
+      if (attente <= 0) { mesurer(); p.ligne = p.rangees[0].bas; p.etat = "joue"; $("#ecran").dataset.etat = "joue"; $("#prompteur-etat").textContent = "La ligne descend à ton rythme. Regarde la phrase entière, pas les mots un par un."; }
     } else if (p.etat === "joue") { p.temps += dt * p.vitesse; suivre(dt); }
     requestAnimationFrame(boucle);
   };
   requestAnimationFrame(boucle);
 }
+/* Une seule ligne descend du haut en bas de l'écran, sous la phrase à lire. Le texte, lui, monte juste ce qu'il faut. */
+function mesurer() {
+  const p = prompteur, h = parseFloat(getComputedStyle($("#prompteur-texte")).lineHeight); let haut = -99;
+  p.rangees = [];
+  p.spans.forEach((s, k) => { const y = s.offsetTop; if (y > haut + h * 0.5) { p.rangees.push({ debut: p.mots[k].debut, bas: y + s.offsetHeight }); haut = y; } });
+  p.largeur = $("#prompteur-defile").clientWidth;
+}
 function suivre(dt) {
   const p = prompteur, fin = p.mots.at(-1).fin; let i = p.rang;
   while (i + 1 < p.mots.length && p.mots[i + 1].debut <= p.temps) i++;
-  if (i !== p.rang) { for (let j = Math.max(0, p.rang); j <= i; j++) p.spans[j].className = j < i ? "dit" : "ici"; p.rang = i; }
-  const vue = $("#prompteur-defile").clientHeight, but = Math.max(0, p.spans[Math.max(0, i)].offsetTop - vue * 0.36);
-  p.y += (but - p.y) * (1 - Math.exp(-dt * 2.6)); $("#prompteur-texte").style.transform = `translateY(${-p.y.toFixed(2)}px)`;
-  avancerDessin(Math.min(1, p.temps / fin));
+  p.rang = i;
+  if (p.largeur !== $("#prompteur-defile").clientWidth) mesurer(); // téléphone tourné, fenêtre agrandie
+  const x = Math.min(1, p.temps / fin), but = p.rangees.findLast((r) => r.debut <= p.temps + 0.15) || p.rangees[0], vue = $("#prompteur-defile").clientHeight;
+  p.ligne += (but.bas - p.ligne) * (1 - Math.exp(-dt * 6));
+  const voulu = Math.max(0, p.ligne - vue * (0.24 + 0.5 * x)); p.y += (voulu - p.y) * (1 - Math.exp(-dt * 2.6));
+  $("#prompteur-texte").style.transform = `translateY(${-p.y.toFixed(2)}px)`; $("#prompteur-ligne").style.transform = `translateY(${(p.ligne - p.y).toFixed(2)}px)`;
+  avancerDessin(x);
   if (p.temps < fin + 0.6) return;
-  p.etat = "fini"; p.spans.at(-1).className = "dit"; noterRole();
+  p.etat = "fini"; noterRole();
   if (p.micro) { $("#prompteur-etat").textContent = "Finis ta phrase tranquillement, puis touche Terminer."; return; }
-  remettre("Tu l’as fait jusqu’au bout. Et si tu recommençais en t’enregistrant ?"); 
+  remettre("Tu l’as fait jusqu’au bout. Et si tu recommençais en t’enregistrant ?");
 }
 function pauser() {
   const p = prompteur; if (!["joue", "pause"].includes(p.etat)) return;
